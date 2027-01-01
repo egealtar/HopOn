@@ -1,0 +1,15 @@
+{
+    "timeLimitSeconds": 90,
+    "buses": "PBGPGYORY",
+    "cells": [
+        "G.POP.G",
+        " .PGP. ",
+        "  RvR  ",
+        "  BBB  ",
+        " GPGPG ",
+        ".YYYYY."
+    ],
+    "burrows": [
+        "ORYO"
+    ]
+}

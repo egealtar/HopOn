@@ -1,0 +1,19 @@
+{
+    "name": "HopOn.Tools",
+    "rootNamespace": "HopOn.Tools",
+    "references": [
+        "HopOn.Logic",
+        "HopOn.Game"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [
+        "UNITY_EDITOR"
+    ],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

@@ -1,0 +1,11 @@
+{
+    "timeLimitSeconds": 70,
+    "buses": "RBRGYOG",
+    "cells": [
+        "  RBR  ",
+        "  YYY  ",
+        "OGGGGGO",
+        "RRBGBRR",
+        "  .O.  "
+    ]
+}

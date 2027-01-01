@@ -1,0 +1,9 @@
+{
+    "timeLimitSeconds": 90,
+    "buses": "OBY",
+    "cells": [
+        "BYB",
+        "OOO",
+        "YBY"
+    ]
+}

@@ -1,0 +1,16 @@
+{
+    "timeLimitSeconds": 120,
+    "buses": "YRBOPOYBGRG",
+    "cells": [
+        "YYBRB..",
+        "YYP#BOO",
+        "YP.#OOO",
+        "#o###b#",
+        "vGG#RRv",
+        ".GGGRR."
+    ],
+    "burrows": [
+        "BGR",
+        "BPY"
+    ]
+}

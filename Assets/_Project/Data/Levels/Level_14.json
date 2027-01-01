@@ -1,0 +1,12 @@
+{
+    "timeLimitSeconds": 95,
+    "buses": "BOGRYORPY",
+    "cells": [
+        "BP   PB",
+        "R.   .R",
+        "ROrbpOR",
+        "YGogrGY",
+        "YO   .Y",
+        "YO   OY"
+    ]
+}
