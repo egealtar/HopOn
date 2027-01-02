@@ -171,7 +171,7 @@ PlayerSettings:
   buildNumber:
     Standalone: 0
     VisionOS: 0
-    iPhone: 0
+    iPhone: 1
     tvOS: 0
   overrideDefaultApplicationIdentifier: 1
   AndroidBundleVersionCode: 1
@@ -192,7 +192,7 @@ PlayerSettings:
   VertexChannelCompressionMask: 4054
   iPhoneSdkVersion: 988
   iOSSimulatorArchitecture: 0
-  iOSTargetOSVersionString: 12.0
+  iOSTargetOSVersionString: 15.0
   tvOSSdkVersion: 0
   tvOSSimulatorArchitecture: 0
   tvOSRequireExtendedGameController: 0
@@ -215,14 +215,12 @@ PlayerSettings:
   tvOSTopShelfImageLayers2x: []
   tvOSTopShelfImageWideLayers: []
   tvOSTopShelfImageWideLayers2x: []
-  iOSLaunchScreenType: 1
-  iOSLaunchScreenPortrait: {fileID: 2800000, guid: 8e6d18aec6faf43eab58b740fb118be5,
-    type: 3}
-  iOSLaunchScreenLandscape: {fileID: 2800000, guid: 8e6d18aec6faf43eab58b740fb118be5,
-    type: 3}
+  iOSLaunchScreenType: 5
+  iOSLaunchScreenPortrait: {fileID: 0}
+  iOSLaunchScreenLandscape: {fileID: 0}
   iOSLaunchScreenBackgroundColor:
     serializedVersion: 2
-    rgba: 0
+    rgba: 4292567319
   iOSLaunchScreenFillPct: 100
   iOSLaunchScreenSize: 100
   iOSLaunchScreenCustomXibPath: 
@@ -231,11 +229,11 @@ PlayerSettings:
     type: 3}
   iOSLaunchScreeniPadBackgroundColor:
     serializedVersion: 2
-    rgba: 0
+    rgba: 4292567319
   iOSLaunchScreeniPadFillPct: 100
   iOSLaunchScreeniPadSize: 100
   iOSLaunchScreeniPadCustomXibPath: 
-  iOSLaunchScreenCustomStoryboardPath: 
+  iOSLaunchScreenCustomStoryboardPath: Assets/_Project/Art/App/Launch.storyboard
   iOSLaunchScreeniPadCustomStoryboardPath: 
   iOSDeviceRequirements: []
   iOSURLSchemes: []
@@ -966,7 +964,7 @@ PlayerSettings:
   activeInputHandler: 0
   windowsGamepadBackendHint: 0
   cloudProjectId: 7ad217f2-aa03-476b-a2a6-28fbf79d1b33
-  framebufferDepthMemorylessMode: 0
+  framebufferDepthMemorylessMode: 1
   qualitySettingsNames: []
   projectName: Hop On!
   organizationId: egealtar

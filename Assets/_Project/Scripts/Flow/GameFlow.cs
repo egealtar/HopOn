@@ -83,6 +83,7 @@ namespace HopOn.Flow
 
         private void Start()
         {
+            levelsView.Build(_levels.Count);
             HideScreens();
             ShowStartScreen();
         }
@@ -233,7 +234,7 @@ namespace HopOn.Flow
         {
             if (StartScreenIsFree)
             {
-                levelsView.Show(_levels.Count, _newestLevel, _stars);
+                levelsView.Show(_newestLevel, _stars);
             }
         }
 

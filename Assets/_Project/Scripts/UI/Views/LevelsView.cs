@@ -27,19 +27,24 @@ namespace HopOn.UI
             _screen = GetComponent<UIScreen>();
         }
 
-        public void Show(int levelCount, int newestLevel, IReadOnlyList<int> stars)
+        /// <summary>Called behind the closed doors at start-up. All cells at once would stutter later.</summary>
+        public void Build(int levelCount)
         {
-            while (_cells.Count < levelCount)
+            for (int level = 1; level <= levelCount; level++)
             {
                 LevelCell cell = Instantiate(cellPrefab, grid);
-                cell.Setup(_cells.Count + 1, level => LevelPicked?.Invoke(level));
+                cell.Setup(level, picked => LevelPicked?.Invoke(picked));
                 _cells.Add(cell);
             }
+        }
+
+        public void Show(int newestLevel, IReadOnlyList<int> stars)
+        {
             for (int i = 0; i < _cells.Count; i++)
             {
                 _cells[i].Refresh(newestLevel, stars[i]);
             }
-            starsText.text = $"{stars.Sum()}/{levelCount * StarsPerLevel}";
+            starsText.text = $"{stars.Sum()}/{_cells.Count * StarsPerLevel}";
             _screen.Show();
         }
 

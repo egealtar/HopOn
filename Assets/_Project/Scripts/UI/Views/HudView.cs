@@ -12,7 +12,6 @@ namespace HopOn.UI
     {
         private const float BusDriveSeconds = 0.5f;
 
-        private static readonly int CalmState = Animator.StringToHash("Calm");
         private static readonly int BeatState = Animator.StringToHash("Beat");
         private static readonly int LitParameter = Animator.StringToHash("Lit");
 
@@ -84,9 +83,7 @@ namespace HopOn.UI
         {
             if (_hurry && !hurry)
             {
-                beat.Play(CalmState);
-                // Applied immediately, because the time scale is 0 while paused.
-                beat.Update(0f);
+                beat.Rebind();
             }
             _hurry = hurry;
         }

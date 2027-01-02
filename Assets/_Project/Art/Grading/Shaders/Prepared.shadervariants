@@ -13,6 +13,8 @@ ShaderVariantCollection:
       variants:
       - keywords: 
         passType: 0
+      - keywords: UNITY_UI_CLIP_RECT
+        passType: 0
   - first: {fileID: 4800000, guid: 0406db5a14f94604a8c57ccfbc9f3b46, type: 3}
     second:
       variants:
@@ -26,6 +28,10 @@ ShaderVariantCollection:
       - keywords: 
         passType: 0
       - keywords: UNDERLAY_ON
+        passType: 0
+      - keywords: UNITY_UI_CLIP_RECT
+        passType: 0
+      - keywords: UNDERLAY_ON UNITY_UI_CLIP_RECT
         passType: 0
   - first: {fileID: 4800000, guid: 2877e0f29ebd3440b8bde4b8cecfa555, type: 3}
     second:

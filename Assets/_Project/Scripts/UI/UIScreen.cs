@@ -1,6 +1,7 @@
 using DG.Tweening;
 using HopOn.Audio;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace HopOn.UI
 {
@@ -17,6 +18,7 @@ namespace HopOn.UI
 
         private Canvas _canvas;
         private CanvasGroup _group;
+        private RectMask2D _mask;
 
         public bool IsShown { get; private set; }
 
@@ -24,13 +26,14 @@ namespace HopOn.UI
         {
             _canvas = GetComponent<Canvas>();
             _group = GetComponent<CanvasGroup>();
+            _mask = GetComponentInChildren<RectMask2D>(true);
         }
 
         public void Show(bool instant = false)
         {
             IsShown = true;
             KillTweens();
-            _canvas.enabled = true;
+            SetDrawn(true);
             _group.blocksRaycasts = true;
             if (instant)
             {
@@ -56,13 +59,23 @@ namespace HopOn.UI
             if (instant)
             {
                 _group.alpha = 0f;
-                _canvas.enabled = false;
+                SetDrawn(false);
                 return;
             }
-            _group.DOFade(0f, fadeSeconds).SetUpdate(true).OnComplete(() => _canvas.enabled = false);
+            _group.DOFade(0f, fadeSeconds).SetUpdate(true).OnComplete(() => SetDrawn(false));
             if (card != null)
             {
                 card.DOScale(cardStartScale, fadeSeconds).SetEase(Ease.InBack).SetUpdate(true);
+            }
+        }
+
+        private void SetDrawn(bool drawn)
+        {
+            _canvas.enabled = drawn;
+            // A mask clips its children every frame, also behind a disabled canvas.
+            if (_mask != null)
+            {
+                _mask.enabled = drawn;
             }
         }
 

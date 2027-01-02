@@ -131,6 +131,11 @@ namespace HopOn.PlayTests
             View = Find<LevelView>();
             _popups = new[] { "WinScreen", "LoseScreen", "PauseScreen", "LevelsScreen", "SettingsScreen" }
                 .Select(name => Object.FindObjectsOfType<UIScreen>(true).First(screen => screen.name == name)).ToArray();
+            // The browser stays closed during the tests.
+            foreach (WebLink link in Object.FindObjectsOfType<WebLink>(true))
+            {
+                link.GetComponent<Button>().interactable = false;
+            }
             _curtainSeconds = 0f;
             _endingSeconds = 0f;
         }

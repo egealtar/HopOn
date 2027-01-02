@@ -38,6 +38,31 @@ namespace HopOn.PlayTests
         }
 
         [UnityTest]
+        public IEnumerator SlowPressOnTheEdge_Counts()
+        {
+            WriteSave(SaveAtLevel(3));
+            yield return StartApp();
+            foreach (string name in new[] { "Levels", "CloseButton", "Settings", "CloseButton" })
+            {
+                yield return Until(() => ButtonOnTop(name) != null, $"the button '{name}' can be pressed");
+                yield return Wait(0.5f);
+                Button button = ButtonOnTop(name);
+                string before = ShownPopup();
+                var finger = new Finger();
+                finger.Press(EdgeOf(button));
+                yield return Until(() => button.transform.localScale.x < 0.925f, "the button is small");
+                finger.Release();
+                Assert.AreNotEqual(before, ShownPopup(), $"a slow press on the edge of '{name}'");
+            }
+        }
+
+        private static Vector2 EdgeOf(Button button)
+        {
+            Rect rect = button.targetGraphic.rectTransform.rect;
+            return button.transform.TransformPoint(new Vector2(rect.xMax - button.targetGraphic.raycastPadding.z - 1f, rect.center.y));
+        }
+
+        [UnityTest]
         public IEnumerator LevelList_OpensTheLevelsReached_AndKeepsTheOthersLocked()
         {
             WriteSave(SaveAtLevel(3, newest: 5));
